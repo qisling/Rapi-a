@@ -39,3 +39,8 @@ Apple solo permite instalar apps firmadas. Hay tres caminos:
 
 ## Fuentes que consulta la app
 Open-Meteo (pronóstico y modelos ECMWF, GFS, ICON, GEM), MET Norway, NOAA SWPC (índice Kp), CelesTrak (órbitas GNSS), OpenStreetMap/Overpass (aeródromos, helipuertos, recintos), NOAA aviationweather.gov (METAR, solo apps instaladas), mapas Esri/OpenStreetMap.
+
+## Descargas directas
+- Android: https://github.com/qisling/Rapi-a/releases/download/apk-ultima/RaPinA.apk
+- iPhone (sin firmar): https://github.com/qisling/Rapi-a/releases/download/ios-ultima/RaPinA-sin-firmar.ipa
+- App web: https://qisling.github.io/Rapi-a/ (requiere activar Pages una vez: Settings → Pages → main /docs)
