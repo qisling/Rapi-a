@@ -11,7 +11,7 @@ jobs:
           LAT=-36.827; LON=-73.050
           probar () {
             nombre="$1"; url="$2"
-            code=$(curl -s -o /tmp/r -w '%{http_code}' -H 'Origin: https://qisling.github.io' -D /tmp/h --max-time 40 "$url")
+            code=$(curl -s -o /tmp/r -w '%{http_code}' -H 'Origin: https://qisling.github.io' -D /tmp/h --max-time 60 "$url")
             acao=$(grep -i '^access-control-allow-origin' /tmp/h | tr -d '\r' | cut -d' ' -f2-)
             tam=$(wc -c < /tmp/r)
             ini=$(head -c 160 /tmp/r | tr '\n' ' ')
@@ -24,9 +24,6 @@ jobs:
           probar "NOAA Kp pronostico" "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
           probar "CelesTrak GPS" "https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=json"
           probar "CelesTrak Galileo" "https://celestrak.org/NORAD/elements/gp.php?GROUP=galileo&FORMAT=json"
-          probar "Geocodificacion" "https://geocoding-api.open-meteo.com/v1/search?count=3&language=es&format=json&name=Concepcion"
-          probar "Overpass" "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%3Bnwr(around%3A10000%2C$LAT%2C$LON)%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bout%20center%20tags%205%3B"
-          probar "METAR aviationweather" "https://aviationweather.gov/api/data/metar?bbox=-37.7,-73.9,-35.9,-72.1&format=json&hours=3"
-          probar "METAR NOAA texto" "https://tgftp.nws.noaa.gov/data/observations/metar/stations/SCIE.TXT"
-          probar "Leaflet (mapa)" "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-          probar "Mapa satelital" "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/12/2533/1208"
+          probar "Overpass DE" "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr(around%3A10000%2C$LAT%2C$LON)%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bout%20center%20tags%205%3B"
+          probar "Overpass Kumi" "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr(around%3A10000%2C$LAT%2C$LON)%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bout%20center%20tags%205%3B"
+          probar "Overpass Private" "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr(around%3A10000%2C$LAT%2C$LON)%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bout%20center%20tags%205%3B"
