@@ -1,0 +1,37 @@
+name: Probar la app con datos reales
+on:
+  workflow_dispatch:
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar navegador
+        run: npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - name: Abrir la app y leer lo que muestra
+        run: |
+          (cd docs && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          cat > prueba.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch();
+            const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: -36.83, longitude: -73.05 }, permissions: ['geolocation'], locale: 'es-CL', timezoneId: 'America/Santiago' });
+            const p = await ctx.newPage();
+            const errs = []; p.on('pageerror', e => errs.push(String(e)));
+            await p.goto('http://localhost:8080/index.html');
+            await p.waitForTimeout(25000);
+            const t = s => p.evaluate(q => (document.querySelector(q) || {}).innerText || '', s);
+            console.log('=== FUENTES ===\n' + await t('#src'));
+            console.log('=== VEREDICTO ===\n' + (await t('#hero')).slice(0, 900));
+            console.log('=== METAR ===\n' + (await t('#obs')).slice(0, 300));
+            await p.click('#t3'); await p.waitForTimeout(3000);
+            await p.click('#p_go'); await p.waitForTimeout(30000);
+            console.log('=== PLAN ===\n' + (await t('#pverd')).slice(0, 400));
+            console.log('=== ESPACIO AEREO ===\n' + (await t('#pair')).slice(0, 500));
+            console.log('=== MAPA ===\n' + (await p.evaluate(() => !!document.querySelector('#pmap .leaflet-container') ? 'mapa cargado' : document.querySelector('#pmap').innerText)));
+            console.log('=== ERRORES JS ===\n' + (errs.join('\n') || 'ninguno'));
+            await b.close();
+          })();
+          JS
+          node prueba.js
