@@ -1,0 +1,45 @@
+name: RaPinA
+options:
+  bundleIdPrefix: cl.rapina
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  RaPinA:
+    type: application
+    platform: iOS
+    sources:
+      - path: RaPinA
+      - path: www
+        type: folder
+        buildPhase: resources
+    info:
+      path: RaPinA/Info.plist
+      properties:
+        CFBundleDisplayName: RaPiñA
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSLocationWhenInUseUsageDescription: RaPiñA usa tu ubicación para registrar las coordenadas de despegue y las posiciones de cada vuelo, y para evaluar el clima del lugar.
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: true
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationQueriesSchemes: []
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cl.rapina.app
+        PRODUCT_NAME: RaPinA
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
