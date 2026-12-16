@@ -109,6 +109,7 @@ public class MainActivity extends Activity {
         });
 
         web.addJavascriptInterface(new Bridge(), "Android");
+        if (RapinaWidget.hasWidgets(this)) RapinaWorker.schedule(this);
         if (state != null) web.restoreState(state); else web.loadUrl(HOME);
     }
 
@@ -158,6 +159,13 @@ public class MainActivity extends Activity {
                 final String js = "window.__nat&&window.__nat(" + JSONObject.quote(id) + "," + code + "," + (body == null ? "null" : JSONObject.quote(body)) + ")";
                 runOnUiThread(() -> web.evaluateJavascript(js, null));
             }).start();
+        }
+
+        /** La app web envía el lugar, la altura y los límites que usa el widget. */
+        @JavascriptInterface
+        public void widgetConfig(final String json) {
+            RapinaWidget.prefs(MainActivity.this).edit().putString("cfg", json).apply();
+            if (RapinaWidget.hasWidgets(MainActivity.this)) RapinaWorker.runNow(MainActivity.this);
         }
 
         @JavascriptInterface

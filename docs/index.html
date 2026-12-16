@@ -769,7 +769,8 @@ let E={};
 function ev(i){return E[i]||(E[i]=evalH(i))}
 function srcTable(i){const L=srcAt(i);const f=v=>v==null?'—':cvW(v);
  return `<h2 class="s">Contraste de fuentes · ${hh(i)} h</h2><div class="scroll"><table class="ct"><thead><tr><th>Fuente</th><th>Viento 10 m</th><th>Ráfaga</th><th>Lluvia mm</th><th>Temp.</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.n)}</td><td>${f(x.w)}</td><td>${f(x.g)}</td><td>${x.p==null?'—':(+x.p).toFixed(1).replace('.',',')}</td><td>${x.t==null?'—':Math.round(x.t)+'°'}</td></tr>`).join('')}</tbody></table></div><p class="n">${L.length>1?(st.cons!==false?'Modo conservador: el veredicto usa el viento y la ráfaga más desfavorables entre fuentes.':'Modo conservador desactivado: se usa solo la fuente principal.'):'Solo una fuente disponible ahora; el contraste se agrega cuando respondan las demás.'}</p><h2 class="s">Perfil de viento · ${hh(i)} h</h2>`}
-function render(){try{renderCore()}catch(err){try{console.error(err);$('#hero').innerHTML='<div class="msg">No se pudo mostrar el pronóstico ('+esc(err.message||err)+'). Los datos siguen guardados: prueba ↻.</div>'}catch(_){}}}
+let lastWcfg='';function pushWidgetCfg(){try{if(!(window.Android&&Android.widgetConfig))return;const c=JSON.stringify({lat:st.loc.lat,lon:st.loc.lon,name:st.loc.name,alt:st.alt,w:st.lim.w,g:st.lim.g,ip:!!st.lim.ip,tn:st.lim.tn,tx:st.lim.tx,vis:st.vis,kp:st.kp,unit:st.unit||'kmh',night:!!st.night});if(c!==lastWcfg){lastWcfg=c;Android.widgetConfig(c)}}catch(e){}}
+function render(){pushWidgetCfg();try{renderCore()}catch(err){try{console.error(err);$('#hero').innerHTML='<div class="msg">No se pudo mostrar el pronóstico ('+esc(err.message||err)+'). Los datos siguen guardados: prueba ↻.</div>'}catch(_){}}}
 function renderCore(){
  if(!W)return;E={};
  const n=nowIdx(),T=W.hourly.time;

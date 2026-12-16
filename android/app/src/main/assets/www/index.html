@@ -501,7 +501,7 @@ function renderObs(){const el=$('#obs');if(!el)return;
  const link=n=>n?`<a href="https://aviationweather.gov/data/metar/?id=${esc(n.id)}&hours=3&decoded=yes" target="_blank" rel="noopener">Ver METAR de ${esc(n.id)} · ${esc(n.name)}</a>`:'';
  if(!OBS){el.innerHTML='';return}
  if(OBS.state==='loading'){el.innerHTML='<div class="card2"><h3>Observación real (METAR)</h3><p>Consultando la estación más cercana…</p></div>';return}
- if(OBS.state==='none'){el.innerHTML=`<div class="card2"><h3>Observación real (METAR)</h3><p>${window.Android?'No hay observación reciente disponible cerca de este lugar.':'Esta versión no puede descargar observaciones: el servicio oficial (NOAA) no lo permite desde páginas web. En la app instalada (APK) se consulta automáticamente.'}</p><p class="n">${link(OBS.near)} (a ${(OBS.near.d/1000).toFixed(0)} km)</p></div>`;return}
+ if(OBS.state==='none'){el.innerHTML=`<div class="card2"><h3>Observación real (METAR)</h3><p>${window.Android?'No hay observación reciente disponible cerca de este lugar.':'Esta versión no puede descargar observaciones: el servicio oficial (NOAA) no lo permite desde páginas web. En la app instalada (Android o iPhone) se consulta automáticamente.'}</p><p class="n">${link(OBS.near)} (a ${(OBS.near.d/1000).toFixed(0)} km)</p></div>`;return}
  const p=OBS.p,age=OBS.t?Math.round((Date.now()-OBS.t)/6e4):null,km=(OBS.d/1000).toFixed(0);
  let cmp='';try{const i=nowIdx(),fw=H('wind_speed_10m',i),fg=H('wind_gusts_10m',i);if(p.wspd!=null){const df=p.wspd-fw;
   cmp=Math.abs(df)<8?`El pronóstico coincide con lo observado (pronóstico ${fW(fw)}).`:df>0?`<b>El viento real supera al pronóstico en ${fW(df)}</b> (pronóstico ${fW(fw)}): confía menos en el pronóstico hoy y usa márgenes mayores.`:`El viento real es ${fW(-df)} menor que el pronóstico (pronóstico ${fW(fw)}).`}}catch(e){}
@@ -769,7 +769,8 @@ let E={};
 function ev(i){return E[i]||(E[i]=evalH(i))}
 function srcTable(i){const L=srcAt(i);const f=v=>v==null?'—':cvW(v);
  return `<h2 class="s">Contraste de fuentes · ${hh(i)} h</h2><div class="scroll"><table class="ct"><thead><tr><th>Fuente</th><th>Viento 10 m</th><th>Ráfaga</th><th>Lluvia mm</th><th>Temp.</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.n)}</td><td>${f(x.w)}</td><td>${f(x.g)}</td><td>${x.p==null?'—':(+x.p).toFixed(1).replace('.',',')}</td><td>${x.t==null?'—':Math.round(x.t)+'°'}</td></tr>`).join('')}</tbody></table></div><p class="n">${L.length>1?(st.cons!==false?'Modo conservador: el veredicto usa el viento y la ráfaga más desfavorables entre fuentes.':'Modo conservador desactivado: se usa solo la fuente principal.'):'Solo una fuente disponible ahora; el contraste se agrega cuando respondan las demás.'}</p><h2 class="s">Perfil de viento · ${hh(i)} h</h2>`}
-function render(){try{renderCore()}catch(err){try{console.error(err);$('#hero').innerHTML='<div class="msg">No se pudo mostrar el pronóstico ('+esc(err.message||err)+'). Los datos siguen guardados: prueba ↻.</div>'}catch(_){}}}
+let lastWcfg='';function pushWidgetCfg(){try{if(!(window.Android&&Android.widgetConfig))return;const c=JSON.stringify({lat:st.loc.lat,lon:st.loc.lon,name:st.loc.name,alt:st.alt,w:st.lim.w,g:st.lim.g,ip:!!st.lim.ip,tn:st.lim.tn,tx:st.lim.tx,vis:st.vis,kp:st.kp,unit:st.unit||'kmh',night:!!st.night});if(c!==lastWcfg){lastWcfg=c;Android.widgetConfig(c)}}catch(e){}}
+function render(){pushWidgetCfg();try{renderCore()}catch(err){try{console.error(err);$('#hero').innerHTML='<div class="msg">No se pudo mostrar el pronóstico ('+esc(err.message||err)+'). Los datos siguen guardados: prueba ↻.</div>'}catch(_){}}}
 function renderCore(){
  if(!W)return;E={};
  const n=nowIdx(),T=W.hourly.time;
