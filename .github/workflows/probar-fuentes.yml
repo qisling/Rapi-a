@@ -14,7 +14,7 @@ jobs:
             code=$(curl -s -o /tmp/r -w '%{http_code}' -H 'Origin: https://qisling.github.io' -D /tmp/h --max-time 60 "$url")
             acao=$(grep -i '^access-control-allow-origin' /tmp/h | tr -d '\r' | cut -d' ' -f2-)
             tam=$(wc -c < /tmp/r)
-            ini=$(head -c 160 /tmp/r | tr '\n' ' ')
+            ini=$(head -c 700 /tmp/r | tr '\n' ' ')
             echo "### $nombre | HTTP $code | CORS: ${acao:-NINGUNO} | $tam bytes"
             echo "    $ini"
           }
