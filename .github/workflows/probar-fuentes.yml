@@ -7,10 +7,11 @@ jobs:
     steps:
       - name: Consultar cada fuente como lo hace la app
         run: |
+          set +e
           LAT=-36.827; LON=-73.050
           probar () {
             nombre="$1"; url="$2"
-            code=$(curl -s -o /tmp/r -w '%{http_code}' -H 'Origin: https://qisling.github.io' -D /tmp/h --max-time 30 "$url")
+            code=$(curl -s -o /tmp/r -w '%{http_code}' -H 'Origin: https://qisling.github.io' -D /tmp/h --max-time 40 "$url")
             acao=$(grep -i '^access-control-allow-origin' /tmp/h | tr -d '\r' | cut -d' ' -f2-)
             tam=$(wc -c < /tmp/r)
             ini=$(head -c 160 /tmp/r | tr '\n' ' ')
