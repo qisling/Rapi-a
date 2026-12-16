@@ -11,7 +11,7 @@ jobs:
           LAT=-36.827; LON=-73.050
           probar () {
             nombre="$1"; url="$2"
-            code=$(curl -s -o /tmp/r -w '%{http_code}' -H 'Origin: https://qisling.github.io' -D /tmp/h --max-time 60 "$url")
+            code=$(curl -s -o /tmp/r -w '%{http_code} %{time_total}s' -H 'Origin: https://qisling.github.io' -D /tmp/h --max-time 60 "$url")
             acao=$(grep -i '^access-control-allow-origin' /tmp/h | tr -d '\r' | cut -d' ' -f2-)
             tam=$(wc -c < /tmp/r)
             ini=$(head -c 700 /tmp/r | tr '\n' ' ')
@@ -24,7 +24,6 @@ jobs:
           probar "NOAA Kp pronostico" "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
           probar "CelesTrak GPS" "https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=json"
           probar "CelesTrak Galileo" "https://celestrak.org/NORAD/elements/gp.php?GROUP=galileo&FORMAT=json"
-          probar "Overpass DE" "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr(around%3A10000%2C$LAT%2C$LON)%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bout%20center%20tags%205%3B"
-          probar "Overpass Kumi" "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr(around%3A10000%2C$LAT%2C$LON)%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bout%20center%20tags%205%3B"
-          probar "Overpass MailRu" "https://maps.mail.ru/osm/tools/overpass/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr(around%3A10000%2C$LAT%2C$LON)%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bout%20center%20tags%205%3B"
-          probar "Overpass Private" "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnwr(around%3A10000%2C$LAT%2C$LON)%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bout%20center%20tags%205%3B"
+          probar "OVP completo DE" "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A10000%2C-36.83%2C-73.05%29%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bnwr%28around%3A2500%2C-36.83%2C-73.05%29%5B%22aeroway%22~%22%5E%28heliport%7Chelipad%29%24%22%5D%3Bnwr%28around%3A2000%2C-36.83%2C-73.05%29%5B%22landuse%22%3D%22military%22%5D%3Bnwr%28around%3A1500%2C-36.83%2C-73.05%29%5B%22amenity%22%3D%22prison%22%5D%3B%29%3Bout%20center%20tags%20120%3B"
+          probar "OVP completo Private" "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A10000%2C-36.83%2C-73.05%29%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bnwr%28around%3A2500%2C-36.83%2C-73.05%29%5B%22aeroway%22~%22%5E%28heliport%7Chelipad%29%24%22%5D%3Bnwr%28around%3A2000%2C-36.83%2C-73.05%29%5B%22landuse%22%3D%22military%22%5D%3Bnwr%28around%3A1500%2C-36.83%2C-73.05%29%5B%22amenity%22%3D%22prison%22%5D%3B%29%3Bout%20center%20tags%20120%3B"
+          probar "OVP completo MailRu" "https://maps.mail.ru/osm/tools/overpass/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A10000%2C-36.83%2C-73.05%29%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bnwr%28around%3A2500%2C-36.83%2C-73.05%29%5B%22aeroway%22~%22%5E%28heliport%7Chelipad%29%24%22%5D%3Bnwr%28around%3A2000%2C-36.83%2C-73.05%29%5B%22landuse%22%3D%22military%22%5D%3Bnwr%28around%3A1500%2C-36.83%2C-73.05%29%5B%22amenity%22%3D%22prison%22%5D%3B%29%3Bout%20center%20tags%20120%3B"
