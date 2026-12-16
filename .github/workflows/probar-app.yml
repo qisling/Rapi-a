@@ -26,7 +26,7 @@ jobs:
             console.log('=== VEREDICTO ===\n' + (await t('#hero')).slice(0, 900));
             console.log('=== METAR ===\n' + (await t('#obs')).slice(0, 300));
             await p.click('#t3'); await p.waitForTimeout(3000);
-            await p.click('#p_go'); await p.waitForTimeout(30000);
+            await p.click("#p_go"); await p.waitForTimeout(70000);
             console.log('=== PLAN ===\n' + (await t('#pverd')).slice(0, 400));
             console.log('=== ESPACIO AEREO ===\n' + (await t('#pair')).slice(0, 500));
             console.log('=== MAPA ===\n' + (await p.evaluate(() => !!document.querySelector('#pmap .leaflet-container') ? 'mapa cargado' : document.querySelector('#pmap').innerText)));

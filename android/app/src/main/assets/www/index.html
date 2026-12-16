@@ -949,7 +949,7 @@ const hav=(a,b,c,d)=>{const x=(c-a)*D,y=(d-b)*D,s=Math.sin(x/2)**2+Math.cos(a*D)
 const brg=(a,b,c,d)=>{const y=Math.sin((d-b)*D)*Math.cos(c*D),x=Math.cos(a*D)*Math.sin(c*D)-Math.sin(a*D)*Math.cos(c*D)*Math.cos((d-b)*D);return (Math.atan2(y,x)/D+360)%360};
 async function airFetch(lat,lon){
  const q=`[out:json][timeout:25];(nwr(around:10000,${lat},${lon})["aeroway"="aerodrome"];nwr(around:2500,${lat},${lon})["aeroway"~"^(heliport|helipad)$"];nwr(around:2000,${lat},${lon})["landuse"="military"];nwr(around:1500,${lat},${lon})["amenity"="prison"];);out center tags 120;`;
- for(const ep of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){try{const j=await fetchT(ep+'?data='+encodeURIComponent(q),25000,1);if(j&&Array.isArray(j.elements))return j.elements}catch(e){}}
+ for(const ep of ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter']){try{const j=await fetchT(ep+'?data='+encodeURIComponent(q),20000,1);if(j&&Array.isArray(j.elements))return j.elements}catch(e){}}
  return null}
 function airParse(els,lat,lon){const out=[],seen=new Set();
  for(const e of els||[]){const la=e.lat??(e.center&&e.center.lat),lo=e.lon??(e.center&&e.center.lon);if(la==null)continue;const t=e.tags||{};
