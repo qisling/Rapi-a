@@ -1,0 +1,31 @@
+name: Probar fuentes de datos
+on:
+  workflow_dispatch:
+jobs:
+  fuentes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar cada fuente como lo hace la app
+        run: |
+          LAT=-36.827; LON=-73.050
+          probar () {
+            nombre="$1"; url="$2"
+            code=$(curl -s -o /tmp/r -w '%{http_code}' -H 'Origin: https://qisling.github.io' -D /tmp/h --max-time 30 "$url")
+            acao=$(grep -i '^access-control-allow-origin' /tmp/h | tr -d '\r' | cut -d' ' -f2-)
+            tam=$(wc -c < /tmp/r)
+            ini=$(head -c 160 /tmp/r | tr '\n' ' ')
+            echo "### $nombre | HTTP $code | CORS: ${acao:-NINGUNO} | $tam bytes"
+            echo "    $ini"
+          }
+          probar "Open-Meteo principal" "https://api.open-meteo.com/v1/forecast?latitude=$LAT&longitude=$LON&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation_probability,precipitation,weather_code,cloud_cover,cloud_cover_low,visibility,surface_pressure,cape,freezing_level_height,wind_speed_10m,wind_speed_80m,wind_speed_120m,wind_speed_180m,wind_direction_10m,wind_direction_80m,wind_direction_120m,wind_direction_180m,wind_gusts_10m&daily=sunrise,sunset&timezone=auto&forecast_days=7&wind_speed_unit=kmh"
+          probar "Open-Meteo modelos" "https://api.open-meteo.com/v1/forecast?latitude=$LAT&longitude=$LON&hourly=wind_speed_10m,wind_gusts_10m,precipitation,temperature_2m&models=ecmwf_ifs025,gfs_seamless,icon_seamless,gem_seamless&timezone=auto&forecast_days=7&wind_speed_unit=kmh"
+          probar "MET Norway" "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=$LAT&lon=$LON"
+          probar "NOAA Kp pronostico" "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
+          probar "CelesTrak GPS" "https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=json"
+          probar "CelesTrak Galileo" "https://celestrak.org/NORAD/elements/gp.php?GROUP=galileo&FORMAT=json"
+          probar "Geocodificacion" "https://geocoding-api.open-meteo.com/v1/search?count=3&language=es&format=json&name=Concepcion"
+          probar "Overpass" "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%3Bnwr(around%3A10000%2C$LAT%2C$LON)%5B%22aeroway%22%3D%22aerodrome%22%5D%3Bout%20center%20tags%205%3B"
+          probar "METAR aviationweather" "https://aviationweather.gov/api/data/metar?bbox=-37.7,-73.9,-35.9,-72.1&format=json&hours=3"
+          probar "METAR NOAA texto" "https://tgftp.nws.noaa.gov/data/observations/metar/stations/SCIE.TXT"
+          probar "Leaflet (mapa)" "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          probar "Mapa satelital" "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/12/2533/1208"
